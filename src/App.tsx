@@ -1,54 +1,13 @@
 import bgMobile from "@/assets/images/bg-sidebar-mobile.svg";
 import iconThankYou from "@/assets/images/icon-thank-you.svg";
 import { useState } from "react";
-
-interface FormData {
-  // Step 1: Personal Info
-  personalInfo: {
-    name: string;
-    email: string;
-    phone: string;
-  };
-
-  // Step 2: Plan Selection
-  plan: {
-    type: "arcade" | "advanced" | "pro";
-    billing: "monthly" | "yearly";
-  };
-
-  // Step 3: Add-ons
-  addOns: {
-    onlineService: boolean;
-    largerStorage: boolean;
-    customizableProfile: boolean;
-  };
-
-  // Step 4: Confirmation (derived state, no direct input)
-}
-
-// Initial state for the form
-const initialFormData: FormData = {
-  personalInfo: {
-    name: "",
-    email: "",
-    phone: "",
-  },
-  plan: {
-    type: "arcade",
-    billing: "monthly",
-  },
-  addOns: {
-    onlineService: false,
-    largerStorage: false,
-    customizableProfile: false,
-  },
-};
+import { type FormData, initialFormData } from "@/schema";
 
 export default function App() {
   const [formData, setFormData] = useState<FormData>(initialFormData);
-  console.log("form data:", formData);
+
   const [activeTab, setActiveTab] = useState<number>(1);
-  console.log("active tab:", activeTab);
+
   return (
     <main className="flex min-h-screen px-5 w-full">
       <section className="bg-[var(--color-white)] h-max mt-24 p-5 rounded-xl w-full max-w-[800px] mx-auto shadow-xl shadow-black/5">
@@ -106,11 +65,58 @@ export default function App() {
         {/* Main content */}
         <form>
           {/* First Screen */}
-          <div className={activeTab === 1 ? "block" : "hidden"}>
+          <div className={activeTab === 1 ? "flex flex-col gap-3" : "hidden"}>
             <h2 className="text-xl font-bold text-[var(--color-blue-950)]">
               Personal info
             </h2>
-            <p>Please provide your name, email address, and phone number.</p>
+            <p className="text-[var(--color-grey-500)]">
+              Please provide your name, email address, and phone number.
+            </p>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="fullName"
+                className="text-[var(--color-blue-950)]"
+              >
+                Name
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                placeholder="eg. Stephen King"
+                className="border border-[var(--color-grey-500)] rounded p-2"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="emailAddress"
+                className="text-[var(--color-blue-950)]"
+              >
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="emailAddress"
+                placeholder="eg. stephenking@lorem.com"
+                className="border border-[var(--color-grey-500)] rounded p-2"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
+                htmlFor="phoneNumber"
+                className="text-[var(--color-blue-950)]"
+              >
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phoneNumber"
+                placeholder="eg. +1 234 567 890"
+                className="border border-[var(--color-grey-500)] rounded p-2"
+              />
+            </div>
           </div>
           {/* Second Screen */}
           <div className={activeTab === 2 ? "block" : "hidden"}></div>
